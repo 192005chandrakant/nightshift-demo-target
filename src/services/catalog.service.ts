@@ -1,8 +1,7 @@
+import crypto from 'node:crypto';
 import { CatalogItem, CreateItemInput, UpdateItemInput, ItemFilter } from '../types';
-import { v4 as uuidv4 } from 'uuid'; // Need to add uuid later or use mock
 
-// Mocking uuid for simplicity since I can't install new deps
-const generateId = () => Math.random().toString(36).substring(2, 9);
+const generateId = () => crypto.randomUUID();
 
 class CatalogService {
   private items: CatalogItem[] = [];
